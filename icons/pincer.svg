@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- TESR Pincer Studio: มือจับ (gripper) หนีบชิ้นงาน -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261a18"/><stop offset="1" stop-color="#0c0a0a"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#8B0000" stop-opacity=".55"/><stop offset="1" stop-color="#8B0000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98f"/><stop offset="1" stop-color="#b8923a"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M188 330L132 232L204 118"/>
+    <path d="M324 330L380 232L308 118"/>
+  </g>
+  <rect x="226" y="410" width="60" height="62" rx="12" fill="url(#gold)"/>
+  <rect x="140" y="306" width="232" height="112" rx="30" fill="#17110f" stroke="url(#gold)" stroke-width="26"/>
+  <circle cx="204" cy="362" r="15" fill="#f0d98f"/><circle cx="308" cy="362" r="15" fill="#f0d98f"/>
+  <circle cx="256" cy="132" r="38" fill="#e0202b"/>
+  <circle cx="268" cy="120" r="11" fill="#fff"/>
+</svg>

@@ -158,6 +158,7 @@ body.open .folder{transform:none;opacity:1}
   list-style:none;
 }
 @media (min-width:760px){ .grid.wide{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:960px){ body.wide{--stage:890px} }
 
 .app{
   display:flex;flex-direction:column;align-items:center;gap:8px;
@@ -292,6 +293,7 @@ const APPS = [
   { name:"TESR ROI Studio", desc:"ตีกรอบ ROI|อ่านค่าจากกล้อง", url:"https://tesr-channel.github.io/AI_ROI_Designer/", icon:"icons/roi.svg", tags:"roi designer studio กรอบ กล้อง ocr 7-segment barcode qr gauge มิเตอร์ นับ ระดับน้ำ python edge" },
   { name:"TESR Image Processing Lab", desc:"ปรับ OpenCV สด|ได้โค้ด Python", url:"https://tesr-channel.github.io/image_processing_lab/", icon:"icons/iplab.svg", tags:"image processing opencv hsv hough canny contour haar face aruco สี วงกลม เส้น ประมวลผลภาพ python" },
   { name:"TESR Robot Builder", desc:"ออกแบบหุ่นยนต์|สร้างโค้ด ROS 2", url:"https://tesr-channel.github.io/TESR-Robot-builder-/", icon:"icons/robot.svg", tags:"robot builder ros2 ros 2 jazzy urdf xacro nav2 amr หุ่นยนต์ ออกแบบ bom iron-x" },
+  { name:"TESR Pincer Studio", desc:"ควบคุม Gripper|TESR Pincer", url:"https://tesr-channel.github.io/TESR_Pincers_Studio/", icon:"icons/pincer.svg", tags:"pincer pincers gripper มือจับ กริปเปอร์ หนีบ คีบ robot arm แขนกล usb web serial modbus ควบคุม" },
   { name:"TESR Serial Studio", desc:"Serial Monitor|และ Modbus RTU", url:"https://tesr-channel.github.io/serial_studio/", icon:"icons/serial.svg", tags:"serial monitor uart rs485 modbus rtu arduino esp32 stm32 com port hex docklight ซีเรียล" },
   { name:"TESR BOM Viewer", desc:"สแกนถุงอะไหล่|หาตำแหน่งบน PCB", url:"https://tesr-channel.github.io/PCB_bom_viewer/", icon:"icons/bom.svg", tags:"pcb bom viewer kicad jlcpcb lcsc digikey mouser บัดกรี ประกอบบอร์ด อะไหล่ สแกน" },
 ];
@@ -301,7 +303,9 @@ const grid = document.getElementById('grid');
 const q = document.getElementById('q');
 const empty = document.getElementById('empty');
 
-grid.classList.toggle('wide', APPS.length > 9);   /* ≤ 9 แอป = 3 คอลัมน์แบบโฟลเดอร์ iOS */
+const wide = APPS.length > 6;                      /* จอคอม: ≤ 6 แอป = 3 คอลัมน์, มากกว่านั้น = 4 คอลัมน์ (มือถือ 3 คอลัมน์เสมอ) */
+grid.classList.toggle('wide', wide);
+document.body.classList.toggle('wide', wide);
 grid.innerHTML = APPS.map((a,i)=>{
   const parts = a.desc.split('|'), flat = parts.join(' ');
   return `
