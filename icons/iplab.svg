@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- TESR Image Processing Lab: ขวดทดลอง (lab) + พิกเซล (image) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261a18"/><stop offset="1" stop-color="#0c0a0a"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#8B0000" stop-opacity=".55"/><stop offset="1" stop-color="#8B0000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98f"/><stop offset="1" stop-color="#b8923a"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <path d="M150 326H324L370 398Q386 428 352 428H122Q88 428 104 398Z" fill="#e0202b"/>
+  <g fill="#fff" opacity=".9"><rect x="176" y="352" width="26" height="26" rx="4"/><rect x="238" y="372" width="20" height="20" rx="4"/><rect x="286" y="346" width="18" height="18" rx="4"/></g>
+  <path d="M176 92H298M196 92V214L104 398Q88 428 122 428H352Q386 428 370 398L278 214V92" fill="none" stroke="url(#gold)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#f0d98f">
+    <rect x="336" y="150" width="50" height="50" rx="8"/>
+    <rect x="396" y="92" width="38" height="38" rx="7" opacity=".9"/>
+    <rect x="404" y="216" width="30" height="30" rx="6" opacity=".75"/>
+  </g>
+</svg>

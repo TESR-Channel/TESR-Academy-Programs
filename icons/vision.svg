@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- TESR AI Vision Web Trainer: ดวงตา (vision) + ประกาย (AI) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261a18"/><stop offset="1" stop-color="#0c0a0a"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#8B0000" stop-opacity=".55"/><stop offset="1" stop-color="#8B0000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98f"/><stop offset="1" stop-color="#b8923a"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <path d="M60 270Q256 96 452 270Q256 444 60 270Z" fill="#17110f" stroke="url(#gold)" stroke-width="26" stroke-linejoin="round"/>
+  <circle cx="256" cy="270" r="84" fill="#c8141c"/>
+  <circle cx="256" cy="270" r="84" fill="none" stroke="#ff5a4d" stroke-width="8" stroke-opacity=".7"/>
+  <circle cx="256" cy="270" r="36" fill="#120c0b"/>
+  <circle cx="286" cy="240" r="16" fill="#fff"/>
+  <path d="M404 54c6 38 20 52 58 58c-38 6-52 20-58 58c-6-38-20-52-58-58c38-6 52-20 58-58z" fill="#f0d98f"/>
+  <path d="M112 84c3 19 10 26 29 29c-19 3-26 10-29 29c-3-19-10-26-29-29c19-3 26-10 29-29z" fill="#f0d98f" opacity=".85"/>
+</svg>

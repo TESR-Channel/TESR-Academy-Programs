@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TESR Academy Program — รวมโปรแกรมของ TESR Academy</title>
+<meta name="description" content="หน้ารวมโปรแกรมของ TESR Academy — AI Vision, Image Processing, Robot Builder, Serial Monitor และ BOM Viewer เปิดใช้บนเบราว์เซอร์ได้เลย ไม่ต้องติดตั้ง">
+<meta name="theme-color" content="#050506">
+<link rel="canonical" href="https://programs.tesracademy.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TESR Academy">
+<meta property="og:title" content="TESR Academy Program — รวมโปรแกรมของ TESR Academy">
+<meta property="og:description" content="เครื่องมือ AI Vision, Image Processing, Robot Builder, Serial Monitor และ BOM Viewer เปิดใช้บนเบราว์เซอร์ได้เลย ไม่ต้องติดตั้ง">
+<meta property="og:url" content="https://programs.tesracademy.com/">
+<meta property="og:image" content="https://programs.tesracademy.com/icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TESR Academy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050506;
+  --crimson:#8B0000;
+  --red:#b3121f;
+  --gold:#C9A84C;
+  --gold-hi:#e8cf86;
+  --text:#f6f3ec;
+  --soft:#d9d5cc;            /* ข้อความรอง — ทึบ ไม่จาง */
+  --glass:rgba(26,19,21,.66);
+  --glass-line:rgba(255,255,255,.18);
+  --icon:clamp(64px,19vw,84px);
+  --stage:640px;
+}
+@media (min-width:760px){ :root{ --icon:96px; --stage:720px; } }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"IBM Plex Sans Thai",system-ui,sans-serif;
+  color:var(--text);
+  background:var(--black);
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ---------- Mission Control backdrop (เหมือน tesracademy.com) ---------- */
+.wall{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(70% 48% at 82% 4%,rgba(139,0,0,.62),rgba(139,0,0,0) 62%),
+    radial-gradient(62% 46% at 8% 98%,rgba(139,0,0,.42),rgba(139,0,0,0) 66%),
+    radial-gradient(46% 30% at 46% 46%,rgba(201,168,76,.07),rgba(201,168,76,0) 70%),
+    var(--black);
+}
+#stars{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block}
+.veil{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 72%,rgba(0,0,0,.6));
+}
+
+/* ---------- Top bar ---------- */
+.top{
+  position:relative;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(env(safe-area-inset-top) + 14px) clamp(16px,4vw,40px) 0;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:34px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.brand b{font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.brand small{display:block;font-size:10.5px;color:var(--gold-hi);letter-spacing:.08em;font-family:"Chakra Petch",sans-serif;font-weight:500}
+@media (max-width:480px){ .brand small{display:none} .brand b{font-size:16px} }
+.clock{text-align:right;font-family:"Chakra Petch",sans-serif;line-height:1.1}
+.clock .t{font-size:22px;font-weight:600;letter-spacing:.04em}
+.clock .d{white-space:nowrap;font-size:11.5px;color:var(--soft);font-family:"IBM Plex Sans Thai",sans-serif}
+
+/* ---------- Stage ---------- */
+main{
+  position:relative;z-index:2;
+  flex:1 0 auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 16px 40px;
+}
+h1{
+  font-family:"Chakra Petch",sans-serif;font-weight:700;
+  font-size:clamp(30px,8.4vw,54px);letter-spacing:.01em;line-height:1.05;
+  text-shadow:0 2px 4px rgba(0,0,0,.6),0 4px 28px rgba(0,0,0,.8);
+  align-self:center;width:min(100%,var(--stage));
+  padding-left:clamp(8px,4vw,28px);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .5s ease .1s,transform .5s ease .1s;
+}
+h1 span{color:var(--gold)}
+.sub{
+  width:min(100%,var(--stage));padding-left:clamp(8px,4vw,28px);
+  margin-top:8px;font-size:clamp(13px,3.7vw,14.5px);color:var(--soft);text-shadow:0 1px 8px rgba(0,0,0,.9);
+  text-wrap:balance;
+  opacity:0;transition:opacity .5s ease .2s;
+}
+body.open h1{opacity:1;transform:none}
+body.open .sub{opacity:1}
+
+/* ---------- Folder (glass) ---------- */
+.folder{
+  margin-top:22px;
+  width:min(100%,var(--stage));
+  border-radius:clamp(34px,9vw,48px);
+  padding:clamp(22px,6vw,38px) clamp(10px,3vw,30px) clamp(22px,5vw,32px);
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);
+  backdrop-filter:blur(22px) saturate(1.4);
+  border:1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(0,0,0,.25),
+    0 30px 80px rgba(0,0,0,.6);
+  position:relative;
+  transform:scale(.86);opacity:0;
+  transition:transform .55s cubic-bezier(.2,.9,.25,1.15),opacity .35s ease;
+}
+.folder::before{ /* gold hairline on top edge, TESR accent */
+  content:"";position:absolute;left:18%;right:18%;top:-1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.9;
+}
+body.open .folder{transform:none;opacity:1}
+
+.search{
+  display:flex;align-items:center;gap:8px;
+  margin:0 auto 22px;width:min(100%,420px);
+  background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:9px 12px;
+}
+.search:focus-within{border-color:var(--gold)}
+.search svg{flex:none;color:var(--soft)}
+.search input{
+  flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);
+  font:inherit;font-size:16px;
+}
+.search input::placeholder{color:#b9b5ad}
+.search input::-webkit-search-cancel-button{filter:invert(1)}
+.search kbd{
+  font-family:"Chakra Petch",sans-serif;font-size:11px;color:var(--soft);
+  border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:1px 6px;
+}
+@media (hover:none){.search kbd{display:none}}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  row-gap:clamp(18px,5vw,30px);column-gap:6px;
+  list-style:none;
+}
+@media (min-width:760px){ .grid.wide{grid-template-columns:repeat(4,1fr)} }
+
+.app{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  text-decoration:none;color:var(--text);
+  border-radius:20px;padding:6px 2px;outline:none;height:100%;
+  opacity:0;transform:translateY(10px) scale(.9);
+  transition:opacity .4s ease,transform .45s cubic-bezier(.2,.9,.25,1.2);
+  transition-delay:calc(.12s + var(--i) * .035s);
+}
+body.open .app{opacity:1;transform:none}
+.app .ic{
+  flex:none;
+  width:var(--icon);height:var(--icon);
+  border-radius:23%;overflow:hidden;position:relative;
+  box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1);
+  transition:transform .18s ease,box-shadow .25s ease;
+  background:#140c0c;
+}
+.app .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.app .ic::after{ /* glossy top */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 45%);
+}
+.app .nm{
+  font-size:clamp(12.5px,3.4vw,14.5px);font-weight:600;line-height:1.25;
+  text-align:center;max-width:100%;padding:0 2px;
+  text-shadow:0 1px 6px rgba(0,0,0,.7);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;
+  text-wrap:balance;
+}
+.app .ds{
+  font-size:clamp(11px,2.9vw,12.5px);color:var(--soft);text-align:center;line-height:1.35;
+  max-width:100%;padding:0 2px;margin-top:-3px;
+}
+.app .ds span{display:inline-block}   /* วลีเดียวกันไม่ถูกตัดกลางคำ */
+@media (max-width:349px){ .app .ds{display:none} }   /* จอแคบมาก: เหลือแค่ชื่อ */
+.app:hover .ic,.app:focus-visible .ic{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 14px 28px rgba(0,0,0,.6),0 0 0 2px var(--gold);
+}
+.app:hover .nm,.app:focus-visible .nm{color:var(--gold-hi)}
+.app:active .ic{transform:scale(.92)}
+.app.hide{display:none}
+
+.empty{display:none;text-align:center;color:var(--soft);font-size:14px;padding:18px 0 6px}
+.empty.show{display:block}
+
+.note{
+  margin-top:clamp(18px,4.5vw,26px);padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.14);
+  text-align:center;font-size:12.5px;line-height:1.5;color:var(--soft);
+}
+.note b{color:var(--gold-hi);font-weight:600}
+
+/* ---------- Footer ---------- */
+footer{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;
+  padding:0 16px calc(env(safe-area-inset-bottom) + 18px);
+  font-family:"Chakra Petch",sans-serif;font-size:12.5px;letter-spacing:.06em;color:var(--soft);
+}
+footer .by{display:inline-flex;align-items:center;gap:8px}
+footer img{width:18px;height:auto}
+footer b{color:var(--gold-hi);font-weight:600}
+footer a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(201,168,76,.7)}
+footer a:hover,footer a:focus-visible{color:var(--gold-hi)}
+
+/* จอโน้ตบุ๊กเตี้ย (เช่น 1366×768) — ให้เห็นครบทั้งหน้าโดยไม่ต้องเลื่อน */
+@media (min-width:760px) and (max-height:840px){
+  :root{--icon:88px}
+  main{padding:10px 16px 18px}
+  .folder{margin-top:16px;padding-top:26px;padding-bottom:20px}
+  .search{margin-bottom:18px}
+  .grid{row-gap:16px}
+  .note{margin-top:16px;padding-top:12px}
+  footer{padding-bottom:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="https://www.tesracademy.com" target="_blank" rel="noopener">
+    <img src="logo.png" alt="TESR">
+    <span><b>TESR ACADEMY</b><small>THAI EMBEDDED SYSTEM AND ROBOTICS</small></span>
+  </a>
+  <div class="clock" aria-live="off">
+    <div class="t" id="t">--:--</div>
+    <div class="d" id="d"></div>
+  </div>
+</header>
+
+<main>
+  <h1>TESR Academy <span>Program</span></h1>
+  <p class="sub" id="greet">เลือกโปรแกรมที่ต้องการใช้งาน</p>
+
+  <section class="folder" aria-label="โปรแกรมทั้งหมดของ TESR Academy">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ค้นหาโปรแกรม…" autocomplete="off" aria-label="ค้นหาโปรแกรม">
+      <kbd>/</kbd>
+    </label>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty">ไม่พบโปรแกรมที่ค้นหา</p>
+    <p class="note">ทุกโปรแกรมเปิดใช้บนเบราว์เซอร์ได้เลย ไม่ต้องติดตั้ง · แนะนำ <b>Chrome</b> หรือ <b>Edge</b></p>
+  </section>
+</main>
+
+<footer>
+  <span class="by"><img src="logo.png" alt=""><span>Made by <b>TESR</b> · TESR Academy</span></span>
+  <a href="https://www.tesracademy.com/slides" target="_blank" rel="noopener">ดูคอร์สเรียน</a>
+</footer>
+
+<script>
+/* ==========================================================
+   รายการโปรแกรม — เพิ่ม/แก้ได้ที่นี่ที่เดียว
+   name : ชื่อที่แสดงใต้ไอคอน
+   desc : คำอธิบายสั้น (โชว์ใต้ชื่อ และใช้ค้นหา) — ใช้ | คั่นวลี จอเล็กจะขึ้นบรรทัดใหม่ตรงนั้น
+   url  : ลิงก์ของโปรแกรม
+   icon : ไฟล์ไอคอนในโฟลเดอร์ icons/
+   tags : คำค้นเพิ่มเติม (ไทย/อังกฤษ)
+   ========================================================== */
+const APPS = [
+  { name:"TESR AI Vision Trainer", desc:"เทรน AI ตรวจจับ|และจำแนกภาพ", url:"https://tesr-channel.github.io/AI_vision_Trainer/", icon:"icons/vision.svg", tags:"ai vision web trainer yolo object detection classification เทรน โมเดล กล้อง dataset obb ตรวจจับวัตถุ จำแนก" },
+  { name:"TESR ROI Studio", desc:"ตีกรอบ ROI|อ่านค่าจากกล้อง", url:"https://tesr-channel.github.io/AI_ROI_Designer/", icon:"icons/roi.svg", tags:"roi designer studio กรอบ กล้อง ocr 7-segment barcode qr gauge มิเตอร์ นับ ระดับน้ำ python edge" },
+  { name:"TESR Image Processing Lab", desc:"ปรับ OpenCV สด|ได้โค้ด Python", url:"https://tesr-channel.github.io/image_processing_lab/", icon:"icons/iplab.svg", tags:"image processing opencv hsv hough canny contour haar face aruco สี วงกลม เส้น ประมวลผลภาพ python" },
+  { name:"TESR Robot Builder", desc:"ออกแบบหุ่นยนต์|สร้างโค้ด ROS 2", url:"https://tesr-channel.github.io/TESR-Robot-builder-/", icon:"icons/robot.svg", tags:"robot builder ros2 ros 2 jazzy urdf xacro nav2 amr หุ่นยนต์ ออกแบบ bom iron-x" },
+  { name:"TESR Serial Studio", desc:"Serial Monitor|และ Modbus RTU", url:"https://tesr-channel.github.io/serial_studio/", icon:"icons/serial.svg", tags:"serial monitor uart rs485 modbus rtu arduino esp32 stm32 com port hex docklight ซีเรียล" },
+  { name:"TESR BOM Viewer", desc:"สแกนถุงอะไหล่|หาตำแหน่งบน PCB", url:"https://tesr-channel.github.io/PCB_bom_viewer/", icon:"icons/bom.svg", tags:"pcb bom viewer kicad jlcpcb lcsc digikey mouser บัดกรี ประกอบบอร์ด อะไหล่ สแกน" },
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid = document.getElementById('grid');
+const q = document.getElementById('q');
+const empty = document.getElementById('empty');
+
+grid.classList.toggle('wide', APPS.length > 9);   /* ≤ 9 แอป = 3 คอลัมน์แบบโฟลเดอร์ iOS */
+grid.innerHTML = APPS.map((a,i)=>{
+  const parts = a.desc.split('|'), flat = parts.join(' ');
+  return `
+  <li>
+    <a class="app" style="--i:${i}" href="${esc(a.url)}" target="_blank" rel="noopener"
+       title="${esc(a.name)} — ${esc(flat)}" data-k="${esc((a.name+' '+flat+' '+(a.tags||'')).toLowerCase())}">
+      <span class="ic"><img src="${esc(a.icon)}" alt="" width="96" height="96" loading="eager" decoding="async"></span>
+      <span class="nm">${esc(a.name)}</span>
+      <span class="ds">${parts.map(x=>`<span>${esc(x)}</span>`).join(' ')}</span>
+    </a>
+  </li>`;}).join('');
+
+const items = [...grid.querySelectorAll('.app')];
+function filter(){
+  const s = q.value.trim().toLowerCase();
+  let n = 0;
+  items.forEach(el=>{
+    const hit = !s || el.dataset.k.includes(s);
+    el.classList.toggle('hide', !hit);
+    el.parentElement.style.display = hit ? '' : 'none';
+    if(hit) n++;
+  });
+  empty.classList.toggle('show', n === 0);
+}
+q.addEventListener('input', filter);
+q.addEventListener('keydown', e=>{
+  if(e.key === 'Enter'){
+    const first = items.find(el=>!el.classList.contains('hide'));
+    if(first) window.open(first.href, '_blank', 'noopener');
+  }
+  if(e.key === 'Escape'){ q.value=''; filter(); q.blur(); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+});
+
+/* นาฬิกา + คำทักทาย (เวลาไทย, ปี ค.ศ.) */
+const tEl = document.getElementById('t'), dEl = document.getElementById('d'), gEl = document.getElementById('greet');
+function tick(){
+  const now = new Date();
+  tEl.textContent = now.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'});
+  const small = innerWidth < 480;
+  dEl.textContent = now.toLocaleDateString('th-TH-u-ca-gregory',{weekday:small?'short':'long',day:'numeric',month:small?'short':'long',year:'numeric',timeZone:'Asia/Bangkok'});
+  const h = +now.toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:'Asia/Bangkok'}) % 24;
+  const hi = h<12 ? 'สวัสดีตอนเช้า' : h<17 ? 'สวัสดีตอนบ่าย' : 'สวัสดีตอนเย็น';
+  gEl.textContent = hi + ' — เลือกโปรแกรมที่ต้องการใช้งาน';
+}
+tick(); setInterval(tick, 15000);
+
+/* ท้องฟ้าดาว — นิ่งเป็นหลัก มีดาวกะพริบเบา ๆ ไม่กี่ดวง */
+(function(){
+  const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let stars = [], W = 0, H = 0, raf = 0, last = 0;
+  function seed(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.min(260, Math.round(W * H / 6500));
+    stars = Array.from({length:n}, () => ({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random() < .12 ? 1.1 + Math.random()*.7 : .35 + Math.random()*.6,
+      a:.35 + Math.random()*.6,
+      gold:Math.random() < .14,
+      tw:Math.random() < .16 ? .4 + Math.random()*.9 : 0,
+      ph:Math.random()*6.283
+    }));
+    draw(performance.now());
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(const s of stars){
+      const a = s.tw ? s.a * (.55 + .45*Math.sin(t/1000*s.tw + s.ph)) : s.a;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = s.gold ? '#e8cf86' : '#edebe6';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(t){
+    if(t - last > 90){ last = t; draw(t); }
+    raf = requestAnimationFrame(loop);
+  }
+  let rs; addEventListener('resize', ()=>{ clearTimeout(rs); rs = setTimeout(seed, 150); });
+  document.addEventListener('visibilitychange', ()=>{
+    cancelAnimationFrame(raf);
+    if(!document.hidden && !calm) raf = requestAnimationFrame(loop);
+  });
+  seed();
+  if(!calm) raf = requestAnimationFrame(loop);
+})();
+
+/* เปิดโฟลเดอร์แบบ iOS */
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('open')));
+</script>
+</body>
+</html>
